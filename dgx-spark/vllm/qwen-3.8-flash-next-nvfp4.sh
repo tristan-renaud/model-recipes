@@ -4,6 +4,7 @@ docker pull vllm/vllm-openai:qwen38-flash-next
 
 docker run -d -it --gpus all \
   --privileged --ipc=host -p 8000:8000 \
+  -e HF_TOKEN="$HF_TOKEN" \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
   vllm/vllm-openai:qwen38-flash-next nvidia/Qwen3.8-Flash-Next-NVFP4 \
   --served-model-name qwen-3.8-flash-next \
