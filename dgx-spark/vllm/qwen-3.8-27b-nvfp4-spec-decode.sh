@@ -9,7 +9,7 @@ docker run -d -it --gpus all -p 8000:8000 \
   nvidia/Qwen3.8-27B-NVFP4 \
   --host 0.0.0.0 \
   --port 8000 \
-  --served-model-name HAL \
+  --served-model-name qwen-3.8-27b-nvfp4 \
   --tensor-parallel-size 1 \
   --trust-remote-code \
   --kv-cache-dtype fp8 \
