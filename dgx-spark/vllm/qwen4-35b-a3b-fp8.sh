@@ -6,6 +6,7 @@ docker run --gpus all \
   --privileged --ipc=host -p 8000:8000 \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
   -e VLLM_USE_RUST_FRONTEND=1 \
+  -e HF_TOKEN="$HF_TOKEN" \
   vllm/vllm-openai:qwen4 Qwen/Qwen4-35B-A3B-FP8 \
   --trust-remote-code \
   --enable-prefix-caching \
