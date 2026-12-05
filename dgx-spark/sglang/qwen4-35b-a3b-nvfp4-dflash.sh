@@ -19,4 +19,5 @@ docker run -d --gpus all --ipc host --shm-size=16g -p 8000:8000 \
   --tool-call-parser qwen4 \
   --trust-remote-code \
   --tp 1 \
+  --host 0.0.0.0 \
   --port 8000
