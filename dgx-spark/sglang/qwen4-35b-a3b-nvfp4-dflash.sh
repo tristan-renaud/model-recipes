@@ -1,3 +1,4 @@
+#!/bin/bash
 docker run -d --gpus all --ipc host --shm-size=16g -p 8000:8000 \
   -v ~/models:/models:ro \
   -v ~/cache/sglang:/root/.cache/sglang \
@@ -10,7 +11,7 @@ docker run -d --gpus all --ipc host --shm-size=16g -p 8000:8000 \
   --speculative-draft-kv-cache-dtype bf16 \
   --speculative-use-block-verification \
   --no-ple-offload-embedding \
-  --mem-fraction-static 0.65 \
+  --mem-fraction-static 0.90 \
   --qsa-indexer-dtype fp8_e4m3 \
   --linear-attn-prefill-backend flashinfer \
   --linear-attn-decode-backend flashinfer \
