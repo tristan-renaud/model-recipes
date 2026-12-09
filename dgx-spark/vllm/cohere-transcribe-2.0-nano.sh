@@ -6,6 +6,7 @@ docker run -d --gpus all \
   --shm-size=16g \
   -p 8010:8010 \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
+  -e HF_TOKEN="$HF_TOKEN" \
   -e VLLM_USE_V2_MODEL_RUNNER=1 \
   -e VLLM_MAX_AUDIO_PREPROCESS_WORKERS=3 \
   -e VLLM_MAX_AUDIO_DECODE_DURATION_S=4000 \
