@@ -2,6 +2,7 @@
 docker run -d --gpus all --ipc host --shm-size=16g -p 8000:8000 \
   -v ~/models:/models:ro \
   -v ~/cache/sglang:/root/.cache/sglang \
+  -v ~/.cache/huggingface:/root/.cache/huggingface \
   --env "HF_TOKEN=<your-hf-token>" \
   lmsysorg/sglang:qwen4 sglang serve \
   --model-path RadixArk/Qwen4-35B-A3B-NVFP4 \
