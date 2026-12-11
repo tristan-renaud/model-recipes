@@ -23,7 +23,7 @@ n | no | "")
   ;;
 esac
 
-docker run -d -it --gpus all \
+docker run -d --gpus all \
   --name qwen3.8-flash-next \
   --restart unless-stopped \
   --ipc=host \
