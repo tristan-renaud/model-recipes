@@ -9,9 +9,7 @@ Running the script prompts you to choose a port to serve the model with and the 
 **Docker**
 
 Debian/Ubuntu
-```bash
-sudo apt install docker
-```
+https://docs.docker.com/engine/install/ubuntu/
 
 ## Recommendations
 
