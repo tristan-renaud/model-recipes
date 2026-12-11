@@ -1,6 +1,27 @@
 #!/bin/bash
-# pull latest image
-docker pull eugr/spark-vllm-b12x:nightly-20261015
+set -euo pipefail
+
+read -rp "Enter host port [8000]: " HOST_PORT
+HOST_PORT="${HOST_PORT:-8000}"
+if ! [[ "$HOST_PORT" =~ ^[0-9]+$ ]] || ((HOST_PORT < 1 || HOST_PORT > 65535)); then
+  echo "Error: '$HOST_PORT' is not a valid port number (1-65535)." >&2
+  exit 1
+fi
+
+read -rp "Pull latest image? [y/N]: " PULL_IMAGE
+case "${PULL_IMAGE,,}" in
+y | yes)
+  docker pull eugr/spark-vllm-b12x:nightly-20261015
+
+  ;;
+n | no | "")
+  # skip pull, use whatever tag is already local
+  ;;
+*)
+  echo "Error: expected y or n, got '$PULL_IMAGE'." >&2
+  exit 1
+  ;;
+esac
 
 docker run -d -it --gpus all \
   --name qwen3.8-flash-next \
@@ -12,7 +33,8 @@ docker run -d -it --gpus all \
   --ulimit stack=67108864 \
   --security-opt seccomp=unconfined \
   --security-opt apparmor=unconfined \
-  -e HF_TOKEN="$HF_TOKEN" \
+  -p "${HOST_PORT}:8000" \
+  -e HF_TOKEN="${HF_TOKEN:-}" \
   -e VLLM_PLE_TABLE_MEMORY=disk \
   -e B12X_DISK_BACKEND=io_uring \
   -e CUTE_DSL_ARCH=sm_121a \

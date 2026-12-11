@@ -1,11 +1,33 @@
 #!/bin/bash
-docker pull lmsysorg/sglang:qwen4
+set -euo pipefail
+
+read -rp "Enter host port [8000]: " HOST_PORT
+HOST_PORT="${HOST_PORT:-8000}"
+if ! [[ "$HOST_PORT" =~ ^[0-9]+$ ]] || ((HOST_PORT < 1 || HOST_PORT > 65535)); then
+  echo "Error: '$HOST_PORT' is not a valid port number (1-65535)." >&2
+  exit 1
+fi
+
+read -rp "Pull latest image? [y/N]: " PULL_IMAGE
+case "${PULL_IMAGE,,}" in
+y | yes)
+  docker pull lmsysorg/sglang:qwen4
+
+  ;;
+n | no | "")
+  # skip pull, use whatever tag is already local
+  ;;
+*)
+  echo "Error: expected y or n, got '$PULL_IMAGE'." >&2
+  exit 1
+  ;;
+esac
 
 docker run -d --gpus all \
   --shm-size 32g \
-  -p 8000:8000 \
+  -p "${HOST_PORT}:30000" \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
-  --env "HF_TOKEN=<your-hf-token>" \
+  --env "HF_TOKEN=${HF_TOKEN:-}" \
   --ipc=host \
   lmsysorg/sglang:qwen4 \
   sglang serve \
@@ -25,4 +47,4 @@ docker run -d --gpus all \
   --reasoning-parser qwen4 \
   --tool-call-parser qwen4 \
   --host 0.0.0.0 \
-  --port 8000
+  --port 30000
