@@ -2,7 +2,7 @@
 
 These are the recipes that I use to deploy models on my infra.
 
-All scripts use port 8000 for serving the endpoint by default. Modify this to your needs and if you are running multiple instances.
+Running the script prompts you to choose a port to serve the model with and the option to pull the image. If [Y], it will pull the fresh recent image, if [N] it will use the current image on disk, or pull it if no image is present.
 
 ## Requirements
 
