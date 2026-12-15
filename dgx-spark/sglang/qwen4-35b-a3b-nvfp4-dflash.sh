@@ -23,8 +23,7 @@ n | no | "")
   ;;
 esac
 
-docker run -d --gpus all --ipc host --shm-size=16g -p "${HOST_PORT}:30000" \
-  -v ~/models:/models:ro \
+docker run -d --gpus all --ipc host -p "${HOST_PORT}:30000" \
   -v ~/cache/sglang:/root/.cache/sglang \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
   --env "HF_TOKEN=${HF_TOKEN:-}" \
