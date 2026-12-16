@@ -8,6 +8,28 @@ if ! [[ "$HOST_PORT" =~ ^[0-9]+$ ]] || ((HOST_PORT < 1 || HOST_PORT > 65535)); t
   exit 1
 fi
 
+API_KEY=""
+
+read -rp "Configure API key? [y/N]: " CONFIGURE_API_KEY
+
+case "${CONFIGURE_API_KEY,,}" in
+y | yes)
+  read -rsp "Enter API key (leave blank to auto-generate): " API_KEY
+  echo
+
+  if [[ -z "$API_KEY" ]]; then
+    API_KEY="$(openssl rand -hex 32)"
+    echo "Generated API key: $API_KEY"
+    echo "Record this key somewhere secure."
+  fi
+  ;;
+n | no | "") ;;
+*)
+  echo "Error: expected y or n, got '$CONFIGURE_API_KEY'." >&2
+  exit 1
+  ;;
+esac
+
 read -rp "Pull latest image? [y/N]: " PULL_IMAGE
 case "${PULL_IMAGE,,}" in
 y | yes)
@@ -35,6 +57,7 @@ docker run -d --gpus all \
   -e VLLM_MAX_AUDIO_CLIP_FILESIZE_MB=700 \
   -e VLLM_MAX_AUDIO_DECODE_BYTES=536870912 \
   vllm/vllm-openai:cohere-asr-v2 \
+  ${API_KEY:+--api-key "$API_KEY"} \
   --model CohereLabs/cohere-transcribe-2.0-nano-vllm \
   --served-model-name cohere \
   --trust-remote-code \

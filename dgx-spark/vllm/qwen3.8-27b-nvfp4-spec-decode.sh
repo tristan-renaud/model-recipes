@@ -8,6 +8,28 @@ if ! [[ "$HOST_PORT" =~ ^[0-9]+$ ]] || ((HOST_PORT < 1 || HOST_PORT > 65535)); t
   exit 1
 fi
 
+API_KEY=""
+
+read -rp "Configure API key? [y/N]: " CONFIGURE_API_KEY
+
+case "${CONFIGURE_API_KEY,,}" in
+y | yes)
+  read -rsp "Enter API key (leave blank to auto-generate): " API_KEY
+  echo
+
+  if [[ -z "$API_KEY" ]]; then
+    API_KEY="$(openssl rand -hex 32)"
+    echo "Generated API key: $API_KEY"
+    echo "Record this key somewhere secure."
+  fi
+  ;;
+n | no | "") ;;
+*)
+  echo "Error: expected y or n, got '$CONFIGURE_API_KEY'." >&2
+  exit 1
+  ;;
+esac
+
 read -rp "Pull latest image? [y/N]: " PULL_IMAGE
 case "${PULL_IMAGE,,}" in
 y | yes)
@@ -28,6 +50,7 @@ docker run -d --gpus all -p "${HOST_PORT}:8000" \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
   vllm/vllm-openai:nightly-aarch64 \
   nvidia/Qwen3.8-27B-NVFP4 \
+  ${API_KEY:+--api-key "$API_KEY"} \
   --host 0.0.0.0 \
   --port 8000 \
   --served-model-name qwen-3.8-27b-nvfp4 \
