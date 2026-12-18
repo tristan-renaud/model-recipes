@@ -51,7 +51,7 @@ docker run -d --gpus all --ipc host -p "${HOST_PORT}:30000" \
   --env "HF_TOKEN=${HF_TOKEN:-}" \
   lmsysorg/sglang:qwen4 sglang serve \
   ${API_KEY:+--api-key "$API_KEY"} \
-  --model-path RadixArk/Qwen4-35B-A3B-NVFP4 \
+  --model-path Nvidia/Qwen4-35B-A3B-NVFP4 \
   --speculative-algorithm DFLASH \
   --speculative-draft-model-path RadixArk/Qwen4-35B-A3B-Dflash2 \
   --speculative-dflash-block-size 8 \
